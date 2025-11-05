@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AURORA CHEAT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f0f9ff;
+      --panel: rgba(227, 242, 253, 0.55); /* #e3f2fd with transparency */
+      --panel-solid: #e3f2fd;
+      --accent: #bbdefb;
+      --success: #c8e6c9;
+      --warning: #ffccbc;
+      --shadow: 0 8px 32px rgba(31, 38, 135, 0.12);
+      --ring: rgba(79, 172, 254, 0.35);
+      --text: #203040;
+      --muted: #5a6a7a;
+      --blur: 12px;
+      --radius: 16px;
+      --transition: 0.3s ease;
+      --grad: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+      --grad-2: linear-gradient(120deg, rgba(79,172,254,0.35), rgba(0,242,254,0.35));
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .container {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 18px;
+      padding: clamp(16px, 3vw, 28px);
+      position: relative;
+      background-image: radial-gradient(1200px 800px at 10% 0%, rgba(79,172,254,0.10), transparent),
+                        radial-gradient(900px 700px at 90% 10%, rgba(0,242,254,0.08), transparent),
+                        radial-gradient(700px 600px at 50% 100%, rgba(187, 222, 251, 0.25), transparent);
+    }
+
+    .glass {
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-right-color: rgba(255,255,255,0.25);
+      border-bottom-color: rgba(255,255,255,0.2);
+      backdrop-filter: blur(var(--blur)) saturate(1.2);
+      -webkit-backdrop-filter: blur(var(--blur)) saturate(1.2);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), opacity var(--transition);
+    }
+
+    .glass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(1200px 400px at -10% -10%, rgba(255,255,255,0.25), transparent),
+                  radial-gradient(700px 300px at 110% -10%, rgba(255,255,255,0.18), transparent);
+      pointer-events: none;
+      mix-blend-mode: overlay;
+    }
+
+    /* Header */
+    .header {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      padding: 14px 16px 14px 18px;
+    }
+
+    .title {
+      font-weight: 900;
+      font-size: clamp(22px, 3.2vw, 32px);
+      letter-spacing: 0.04em;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: sheen 5s ease-in-out infinite;
+      white-space: nowrap;
+    }
+
+    @keyframes sheen {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fps-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(187, 222, 251, 0.55);
+      border: 1px solid rgba(255,255,255,0.45);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 600;
+      color: #2a3a4a;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.35);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fps-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4facfe;
+      box-shadow: 0 0 0 0 rgba(79,172,254, 0.6);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(79,172,254, 0.55); transform: scale(1); }
+      70% { box-shadow: 0 0 0 12px rgba(79,172,254, 0); transform: scale(1); }
+      100% { box-shadow: 0 0 0 0 rgba(79,172,254, 0); transform: scale(1); }
+    }
+
+    .controls {
+      display: inline-flex;
+      gap: 8px;
+      padding-left: 8px;
+      border-left: 1px dashed rgba(79,172,254,0.35);
+      margin-left: 4px;
+    }
+
+    .ctrl-btn {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      display: grid; place-items: center;
+      border: 1px solid rgba(255,255,255,0.45);
+      background: linear-gradient(180deg, rgba(255,255,255,0.65), rgba(255,255,255,0.35));
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform var(--transition), background var(--transition), box-shadow var(--transition), opacity var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ctrl-btn:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.5));
+      box-shadow: 0 10px 24px rgba(31, 38, 135, 0.18);
+    }
+
+    .ctrl-btn:active { transform: translateY(0); }
+
+    .ctrl-btn svg { width: 18px; height: 18px; opacity: 0.9; }
+
+    .ctrl-close { background: linear-gradient(180deg, rgba(255, 220, 220, 0.8), rgba(255,255,255,0.5)); }
+    .ctrl-close:hover { background: linear-gradient(180deg, rgba(255, 180, 180, 0.95), rgba(255,230,230,0.65)); }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: clamp(12px, 2.2vw, 18px);
+    }
+
+    .panel { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+    .panel-title {
+      display: flex; align-items: center; justify-content: space-between;
+      font-weight: 800; letter-spacing: 0.06em; font-size: 14px;
+      text-transform: uppercase; color: #375066;
+    }
+    .panel-title .badge {
+      font-size: 11px; font-weight: 700; padding: 5px 8px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.5); background: rgba(187, 222, 251, 0.7);
+    }
+
+    .content { display: grid; gap: 14px; }
+
+    .panel.span-6 { grid-column: span 6; }
+    .panel.span-4 { grid-column: span 4; }
+    .panel.span-3 { grid-column: span 3; }
+    .panel.span-12 { grid-column: 1 / -1; }
+
+    @media (max-width: 1100px) {
+      .panel.span-6 { grid-column: span 12; }
+      .panel.span-4 { grid-column: span 6; }
+      .panel.span-3 { grid-column: span 6; }
+    }
+    @media (max-width: 700px) {
+      .panel.span-4, .panel.span-3, .panel.span-6 { grid-column: span 12; }
+    }
+
+    /* Controls */
+    .row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; }
+    .label { font-weight: 600; color: var(--muted); font-size: 13px; }
+    .value { font-weight: 700; color: #2a3a4a; }
+
+    /* Range */
+    .range-wrap { display: grid; gap: 8px; }
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 12px;
+      background: linear-gradient(90deg, #4facfe, #00f2fe);
+      border-radius: 999px; outline: none; border: 1px solid rgba(255,255,255,0.55);
+      box-shadow: inset 0 1px 2px rgba(31, 38, 135, 0.08);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: white; border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: var(--shadow), 0 0 0 6px var(--ring);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.02); box-shadow: var(--shadow), 0 0 0 10px var(--ring); }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px; height: 22px; border: none; border-radius: 50%;
+      background: white; box-shadow: var(--shadow);
+    }
+
+    /* Select/Dropdown */
+    select {
+      padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.6);
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.65)), var(--grad-2);
+      color: #2a3a4a; font-weight: 600; box-shadow: var(--shadow);
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    select:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(31,38,135,0.16); }
+
+    .bone-indicator { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 999px; background: rgba(187,222,251,0.6); border: 1px solid rgba(255,255,255,0.55); font-weight: 700; font-size: 12px; }
+    .bone-icon { width: 14px; height: 14px; border-radius: 50%; background: #4facfe; box-shadow: inset 0 0 0 2px #e6f6ff; }
+
+    /* Switch */
+    .switch { position: relative; width: 48px; height: 28px; }
+    .switch input { display: none; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0; border-radius: 999px;
+      background: rgba(200, 230, 201, 0.45);
+      border: 1px solid rgba(255,255,255,0.6);
+      backdrop-filter: blur(8px);
+      transition: background var(--transition), box-shadow var(--transition);
+      box-shadow: inset 0 2px 6px rgba(31,38,135,0.10), var(--shadow);
+    }
+    .slider::before {
+      content: ""; position: absolute; left: 4px; top: 4px; width: 20px; height: 20px; border-radius: 50%;
+      background: white; box-shadow: var(--shadow);
+      transition: transform var(--transition);
+    }
+    .switch input:checked + .slider { background: var(--success); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    .warn {
+      background: rgba(255, 204, 188, 0.6);
+      border: 1px solid rgba(255,255,255,0.6);
+      padding: 10px 12px; border-radius: 12px; font-weight: 600;
+      color: #7a3a2a; box-shadow: var(--shadow);
+    }
+
+    /* Canvas box */
+    .canvas-wrap {
+      display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center;
+    }
+    canvas { display: block; width: 180px; height: 180px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.6); background: rgba(255,255,255,0.5); box-shadow: var(--shadow); }
+
+    /* Footer controls in panels */
+    .actions { display: flex; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; font-weight: 700; border: 1px solid rgba(255,255,255,0.6);
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.6)); color: #2a3a4a; cursor: pointer; box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 14px 28px rgba(31,38,135,0.18); }
+
+    .btn-primary { background: linear-gradient(90deg, #4facfe, #00f2fe); color: white; border-color: rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(0,0,0,0.12); }
+    .btn-danger { background: linear-gradient(180deg, rgba(255,120,120,0.9), rgba(255,180,180,0.9)); color: #fff; }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(32,48,64,0.25); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 50; }
+    .modal { width: min(560px, 92vw); }
+    .modal .panel-title { padding: 12px 16px 0; }
+    .modal .content { padding: 0 16px 16px; }
+    .modal-open .modal-backdrop { display: flex; }
+
+    /* Minimized state */
+    .minimized .grid { display: none; }
+    .minimized .header { padding-bottom: 10px; }
+
+    /* Reopen chip */
+    .reopen {
+      position: fixed; right: 16px; bottom: 16px; z-index: 60;
+      display: none; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 999px; font-weight: 800; letter-spacing: 0.06em;
+      background: var(--panel); border: 1px solid rgba(255,255,255,0.6); backdrop-filter: blur(10px); box-shadow: var(--shadow);
+      cursor: pointer; transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .reopen:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(31,38,135,0.18); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="app" class="container">
+    <!-- Header -->
+    <header class="glass header" aria-label="Aurora Cheat Header">
+      <div class="title">AURORA CHEAT</div>
+      <div class="header-right">
+        <div class="fps-badge" aria-live="polite" aria-atomic="true">
+          <span class="fps-dot" aria-hidden="true"></span>
+          <span id="fps">FPS: --</span>
+        </div>
+      </div>
+      <div class="controls" role="toolbar" aria-label="Window Controls">
+        <button id="btn-minimize" class="ctrl-btn" title="Minimize" aria-label="Minimize">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14" stroke="#2a3a4a" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button id="btn-settings" class="ctrl-btn" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" stroke="#2a3a4a" stroke-width="2"/><path d="M19.4 15a1 1 0 0 0 .2 1.1l.1.1a1 1 0 0 1-1.4 1.4l-.1-.1a1 1 0 0 0-1.1-.2 1 1 0 0 1-1.3-.5 1 1 0 0 0-.9-.6 1 1 0 0 0-.9.6 1 1 0 0 1-1.3.5 1 1 0 0 0-1.1.2l-.1.1a1 1 0 0 1-1.4-1.4l.1-.1a1 1 0 0 0 .2-1.1 1 1 0 0 1-.5-1.3 1 1 0 0 0-.6-.9 1 1 0 0 0-.6-.2" stroke="#2a3a4a" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <button id="btn-close" class="ctrl-btn ctrl-close" title="Close" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6l12 12M18 6L6 18" stroke="#7a2a2a" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Grid Panels -->
+    <main class="grid" aria-label="Aurora Cheat Content">
+      <!-- Aimbot Suite -->
+      <section class="glass panel span-6" aria-labelledby="aimbot-title">
+        <div class="panel-title"><span id="aimbot-title">Aimbot Suite</span> <span class="badge">Core</span></div>
+        <div class="content">
+          <div class="row">
+            <div class="range-wrap" style="grid-column: 1 / -1;">
+              <div class="row" style="grid-template-columns: auto auto;">
+                <div class="label">Smoothness</div>
+                <div class="value" id="smoothness-value">5</div>
+              </div>
+              <input id="smoothness" type="range" min="1" max="10" value="5" step="1" aria-label="Aimbot Smoothness" />
+            </div>
+          </div>
+
+          <div class="row" style="grid-template-columns: 1fr auto; align-items: start;">
+            <div class="canvas-wrap">
+              <canvas id="fov-canvas" width="180" height="180" aria-label="FOV Preview"></canvas>
+              <div style="display:grid; gap:12px;">
+                <div class="row" style="grid-template-columns: auto auto;">
+                  <div class="label">FOV</div>
+                  <div class="value" id="fov-value">60?</div>
+                </div>
+                <input id="fov" type="range" min="10" max="120" value="60" step="1" aria-label="Aim FOV" />
+
+                <div class="row" style="grid-template-columns: auto 1fr; gap: 10px; align-items: center;">
+                  <div class="label">Bone</div>
+                  <select id="bone" aria-label="Target Bone">
+                    <option value="head">Head</option>
+                    <option value="chest">Chest</option>
+                    <option value="pelvis">Pelvis</option>
+                  </select>
+                </div>
+                <div class="bone-indicator" id="bone-indicator"><span class="bone-icon" id="bone-icon"></span><span id="bone-text">Head</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" id="btn-aimbot-toggle">Enable Aimbot</button>
+            <button class="btn" id="btn-aimbot-preset">Save Preset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Visuals Suite -->
+      <section class="glass panel span-3" aria-labelledby="visuals-title">
+        <div class="panel-title"><span id="visuals-title">Visuals Suite</span> <span class="badge">ESP</span></div>
+        <div class="content">
+          <div class="row">
+            <div class="label">ESP Overlay</div>
+            <label class="switch"><input id="esp" type="checkbox" checked><span class="slider"></span></label>
+          </div>
+          <div class="row">
+            <div class="label">Enemy Outlines</div>
+            <label class="switch"><input id="outlines" type="checkbox"><span class="slider"></span></label>
+          </div>
+          <div class="row">
+            <div class="label">Chams Intensity</div>
+            <input id="chams" type="range" min="0" max="100" value="35" />
+          </div>
+          <div class="row" style="grid-template-columns: auto 1fr;">
+            <div class="label">ESP Color</div>
+            <input id="esp-color" type="color" value="#4facfe" style="width:48px;height:32px;border-radius:8px;border:1px solid rgba(0,0,0,0.06); background:#fff;" />
+          </div>
+          <div class="warn">High ESP intensity may impact performance.</div>
+        </div>
+      </section>
+
+      <!-- Movement Suite -->
+      <section class="glass panel span-3" aria-labelledby="movement-title">
+        <div class="panel-title"><span id="movement-title">Movement Suite</span> <span class="badge">Mobility</span></div>
+        <div class="content">
+          <div class="row">
+            <div class="label">Bunny Hop</div>
+            <label class="switch"><input id="bhop" type="checkbox"><span class="slider"></span></label>
+          </div>
+          <div class="row">
+            <div class="label">Auto-Strafe</div>
+            <label class="switch"><input id="autostrafe" type="checkbox"><span class="slider"></span></label>
+          </div>
+          <div class="row">
+            <div class="label">Speed Mod</div>
+            <input id="speed" type="range" min="90" max="130" value="100" />
+          </div>
+          <div class="actions">
+            <button class="btn" id="btn-reset-move">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Misc Utilities -->
+      <section class="glass panel span-12" aria-labelledby="misc-title">
+        <div class="panel-title"><span id="misc-title">Utilities</span> <span class="badge">Extras</span></div>
+        <div class="content" style="grid-template-columns: repeat(3, minmax(220px, 1fr));">
+          <div class="glass" style="padding:12px; border-radius:12px;">
+            <div class="row">
+              <div class="label">Stream-Proof Mode</div>
+              <label class="switch"><input id="streamproof" type="checkbox"><span class="slider"></span></label>
+            </div>
+            <div class="row">
+              <div class="label">Auto-Save Config</div>
+              <label class="switch"><input id="autosave" type="checkbox" checked><span class="slider"></span></label>
+            </div>
+          </div>
+          <div class="glass" style="padding:12px; border-radius:12px;">
+            <div class="row" style="grid-template-columns: 1fr auto;">
+              <div class="label">Keybind</div>
+              <button class="btn" id="btn-bind">Set Key</button>
+            </div>
+            <div class="value" id="bind-value">Not set</div>
+          </div>
+          <div class="glass" style="padding:12px; border-radius:12px;">
+            <div class="row" style="grid-template-columns: 1fr auto;">
+              <div class="label">Panic</div>
+              <button class="btn btn-danger" id="btn-panic">Disable All</button>
+            </div>
+            <div class="warn">Panic instantly clears active features.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Settings Modal -->
+    <div class="modal-backdrop" id="settings-modal" aria-modal="true" role="dialog" aria-labelledby="settings-title">
+      <div class="glass modal">
+        <div class="panel-title"><span id="settings-title">Settings</span> <span class="badge">App</span></div>
+        <div class="content">
+          <div class="row">
+            <div class="label">UI Brightness</div>
+            <input id="brightness" type="range" min="90" max="110" value="100" />
+          </div>
+          <div class="row">
+            <div class="label">Animations</div>
+            <label class="switch"><input id="anim" type="checkbox" checked><span class="slider"></span></label>
+          </div>
+          <div class="actions">
+            <button class="btn" id="btn-close-settings">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button id="reopen" class="reopen" aria-label="Reopen Aurora">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 12a9 9 0 1 0 9-9" stroke="#2a3a4a" stroke-width="2"/><path d="M3 3v6h6" stroke="#2a3a4a" stroke-width="2"/></svg>
+    Reopen Aurora
+  </button>
+
+  <script>
+    (function() {
+      const app = document.getElementById('app');
+      const btnMin = document.getElementById('btn-minimize');
+      const btnSet = document.getElementById('btn-settings');
+      const btnClose = document.getElementById('btn-close');
+      const reopen = document.getElementById('reopen');
+      const modal = document.getElementById('settings-modal');
+      const btnCloseSettings = document.getElementById('btn-close-settings');
+
+      const fpsEl = document.getElementById('fps');
+      let last = performance.now();
+      let frames = 0; let fps = 0; let accum = 0;
+      function tick(now) {
+        frames++;
+        const dt = now - last; last = now; accum += dt;
+        if (accum >= 500) { // update twice a second
+          fps = Math.round(1000 * frames / accum);
+          fpsEl.textContent = 'FPS: ' + fps;
+          frames = 0; accum = 0;
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      // Minimize
+      btnMin.addEventListener('click', () => {
+        app.classList.toggle('minimized');
+      });
+
+      // Settings open/close
+      btnSet.addEventListener('click', () => {
+        document.body.classList.add('modal-open');
+      });
+      btnCloseSettings.addEventListener('click', () => {
+        document.body.classList.remove('modal-open');
+      });
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) document.body.classList.remove('modal-open');
+      });
+
+      // Close & Reopen
+      function hideApp() {
+        app.classList.add('hidden');
+        reopen.style.display = 'inline-flex';
+      }
+      btnClose.addEventListener('click', hideApp);
+      reopen.addEventListener('click', () => {
+        app.classList.remove('hidden');
+        reopen.style.display = 'none';
+      });
+
+      // Aimbot suite logic
+      const smoothRange = document.getElementById('smoothness');
+      const smoothValue = document.getElementById('smoothness-value');
+      const fovRange = document.getElementById('fov');
+      const fovValue = document.getElementById('fov-value');
+      const boneSel = document.getElementById('bone');
+      const boneText = document.getElementById('bone-text');
+      const boneIcon = document.getElementById('bone-icon');
+      const canvas = document.getElementById('fov-canvas');
+      const ctx = canvas.getContext('2d');
+
+      function setBoneVisual(bone) {
+        boneText.textContent = bone.charAt(0).toUpperCase() + bone.slice(1);
+        const colors = { head: '#4facfe', chest: '#00c9a7', pelvis: '#b388ff' };
+        boneIcon.style.background = colors[bone] || '#4facfe';
+      }
+
+      function drawFOV() {
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0,0,w,h);
+        // BG
+        const bgGrad = ctx.createLinearGradient(0,0,w,h);
+        bgGrad.addColorStop(0, 'rgba(79,172,254,0.10)');
+        bgGrad.addColorStop(1, 'rgba(0,242,254,0.10)');
+        ctx.fillStyle = bgGrad; ctx.fillRect(0,0,w,h);
+
+        // Circle
+        const fov = parseInt(fovRange.value, 10);
+        const radius = Math.max(18, Math.min(80, fov * 0.65));
+        const cx = w/2, cy = h/2;
+        const stroke = ctx.createLinearGradient(cx-radius, cy-radius, cx+radius, cy+radius);
+        stroke.addColorStop(0, '#4facfe'); stroke.addColorStop(1, '#00f2fe');
+        ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI*2);
+        ctx.strokeStyle = stroke; ctx.lineWidth = 4; ctx.stroke();
+
+        // Crosshair micro-lines relative to smoothness (more smoothness, thinner lines)
+        const sm = parseInt(smoothRange.value, 10);
+        ctx.strokeStyle = 'rgba(42,58,74,0.45)';
+        ctx.lineWidth = Math.max(1, 3 - sm * 0.15);
+        ctx.beginPath(); ctx.moveTo(cx - 8, cy); ctx.lineTo(cx + 8, cy); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx, cy - 8); ctx.lineTo(cx, cy + 8); ctx.stroke();
+
+        // Bone indicator dot
+        const boneColor = boneIcon.style.background || '#4facfe';
+        ctx.fillStyle = boneColor; ctx.beginPath(); ctx.arc(cx, cy - radius, 5, 0, Math.PI*2); ctx.fill();
+      }
+
+      smoothRange.addEventListener('input', () => {
+        smoothValue.textContent = smoothRange.value;
+        drawFOV();
+      });
+      fovRange.addEventListener('input', () => {
+        fovValue.textContent = fovRange.value + '?';
+        drawFOV();
+      });
+      boneSel.addEventListener('change', () => { setBoneVisual(boneSel.value); drawFOV(); });
+      setBoneVisual(boneSel.value);
+      drawFOV();
+
+      // Buttons
+      const aimbotBtn = document.getElementById('btn-aimbot-toggle');
+      let aimbotEnabled = false;
+      aimbotBtn.addEventListener('click', () => {
+        aimbotEnabled = !aimbotEnabled;
+        aimbotBtn.textContent = aimbotEnabled ? 'Disable Aimbot' : 'Enable Aimbot';
+        aimbotBtn.classList.toggle('btn-primary', !aimbotEnabled);
+      });
+
+      document.getElementById('btn-aimbot-preset').addEventListener('click', () => {
+        const preset = {
+          smoothness: parseInt(smoothRange.value, 10),
+          fov: parseInt(fovRange.value, 10),
+          bone: boneSel.value
+        };
+        localStorage.setItem('aurora_preset', JSON.stringify(preset));
+        const oldText = event.currentTarget.textContent;
+        event.currentTarget.textContent = 'Saved!';
+        setTimeout(() => event.currentTarget.textContent = oldText, 1200);
+      });
+
+      // Visuals minor bindings
+      const espColor = document.getElementById('esp-color');
+      espColor.addEventListener('input', () => {
+        // softly tint canvas bg to preview ESP color mood
+        const c = espColor.value;
+        canvas.style.outline = '2px solid ' + c + '33';
+      });
+
+      // Movement reset
+      document.getElementById('btn-reset-move').addEventListener('click', () => {
+        document.getElementById('bhop').checked = false;
+        document.getElementById('autostrafe').checked = false;
+        document.getElementById('speed').value = 100;
+      });
+
+      // Panic
+      document.getElementById('btn-panic').addEventListener('click', () => {
+        const inputs = document.querySelectorAll('input[type="checkbox"]');
+        inputs.forEach(i => i.checked = false);
+        aimbotEnabled = false; aimbotBtn.textContent = 'Enable Aimbot';
+        // subtle warning flash
+        document.body.animate([{ backgroundColor: 'var(--bg)' }, { backgroundColor: '#ffe9e3' }, { backgroundColor: 'var(--bg)' }], { duration: 700 });
+      });
+
+      // Brightness control
+      const bright = document.getElementById('brightness');
+      bright.addEventListener('input', () => {
+        const val = parseInt(bright.value, 10) / 100;
+        document.documentElement.style.setProperty('--blur', (12 * val).toFixed(1) + 'px');
+      });
+
+      // Toggle animations on/off
+      const anim = document.getElementById('anim');
+      anim.addEventListener('change', () => {
+        const t = anim.checked ? '0.3s ease' : '0s';
+        document.documentElement.style.setProperty('--transition', t);
+      });
+
+      // Keybind mock
+      const bindBtn = document.getElementById('btn-bind');
+      const bindValue = document.getElementById('bind-value');
+      let listening = false;
+      bindBtn.addEventListener('click', () => {
+        listening = true; bindValue.textContent = 'Press any key...';
+        bindBtn.disabled = true; bindBtn.style.opacity = '0.7';
+      });
+      window.addEventListener('keydown', (e) => {
+        if (!listening) return;
+        listening = false;
+        bindValue.textContent = e.key.length === 1 ? e.key.toUpperCase() : e.key;
+        bindBtn.disabled = false; bindBtn.style.opacity = '1';
+      });
+    })();
+  </script>
+</body>
+</html>
